@@ -657,20 +657,20 @@ msgid "The one-time email Shield sends before Email Authentication can be switch
 msgstr ""
 
 #. translators: %s: "New:" in bold.
-#: src/Integration/Shield/LoginNotice.php:77
+#: src/Integration/Shield/LoginNotice.php:91
 #, php-format
 msgid "%s once the credentials are filled out, an email is being sent asking you to confirm your login attempt."
 msgstr ""
 
-#: src/Integration/Shield/LoginNotice.php:78
+#: src/Integration/Shield/LoginNotice.php:92
 msgid "New:"
 msgstr ""
 
-#: src/Integration/Shield/LoginNotice.php:85
+#: src/Integration/Shield/LoginNotice.php:99
 msgid "Learn more"
 msgstr ""
 
-#: src/Integration/Shield/LoginNotice.php:86
+#: src/Integration/Shield/LoginNotice.php:100
 msgid "(opens in a new tab)"
 msgstr ""
 

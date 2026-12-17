@@ -67,7 +67,21 @@ final class LoginNotice
     private function shows(): bool
     {
         // wp-login.php sets $action; the notice belongs on the login form only, not on lost password, register, etc.
-        return $this->shows ??= ($GLOBALS['action'] ?? 'login') === 'login' && self::shieldSendsLoginLinks();
+        return $this->shows ??= ($GLOBALS['action'] ?? 'login') === 'login'
+            && self::isCoreLoginForm()
+            && self::shieldSendsLoginLinks();
+    }
+
+    /**
+     * False on Shield's 2FA page, a copy of the login page that runs the same hooks. By then the email has been sent,
+     * and Shield (22.5.2) escapes login_message and also prints it before the doctype, so the banner shows up as code.
+     *
+     * Shield renders that page either on wp_login (after the password) or on wp_loaded, before wp-login.php fires
+     * login_init (after a wrong code).
+     */
+    private static function isCoreLoginForm(): bool
+    {
+        return did_action('login_init') > 0 && did_action('wp_login') === 0;
     }
 
     public function render(): string
